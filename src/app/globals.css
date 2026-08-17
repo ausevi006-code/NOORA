@@ -1,0 +1,146 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --noora-bg: #FBF8F5;
+  --noora-surface: #FFFCFA;
+  --noora-surface-soft: #F7F1EE;
+  --noora-text: #302A2C;
+  --noora-text-secondary: #6F6568;
+  --noora-text-muted: #887D80;
+  --noora-wine: #74324B;
+  --noora-wine-dark: #542337;
+  --noora-wine-light: #E8D3DA;
+  --noora-blush: #F4E1DE;
+  --noora-dusty-rose: #D6B7B8;
+  --noora-lavender: #DDD2E5;
+  --noora-lavender-light: #F0EBF3;
+  --noora-sage: #C9D2C2;
+  --noora-sage-light: #EDF1E9;
+  --noora-peach: #E7C6B5;
+  --noora-peach-light: #F8E7DC;
+  --noora-powder-blue: #C9D9E3;
+  --noora-blue-light: #EDF4F7;
+  --noora-almond: #E6D7CB;
+  --noora-almond-light: #F2E9E2;
+  --noora-border: #E8DEDB;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  font-family: var(--font-sans);
+}
+
+body {
+  background: var(--noora-bg);
+  color: var(--noora-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Mobile-first container */
+.app-container {
+  width: 100%;
+  max-width: 430px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background: var(--noora-bg);
+}
+
+@media (min-width: 768px) {
+  .app-container {
+    max-width: 430px;
+    margin: 0 auto;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.1);
+  }
+}
+
+/* Card styles */
+.card {
+  background: var(--noora-surface);
+  border-radius: 20px;
+  border: 1px solid var(--noora-border);
+  box-shadow: 0 2px 8px rgba(48, 42, 44, 0.04);
+  padding: 20px;
+}
+
+.card-lg {
+  border-radius: 26px;
+  padding: 24px;
+}
+
+/* Button styles */
+.btn-primary {
+  background: var(--noora-wine);
+  color: white;
+  border-radius: 14px;
+  padding: 14px 24px;
+  font-weight: 500;
+  min-height: 44px;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.btn-secondary {
+  background: var(--noora-surface-soft);
+  color: var(--noora-text);
+  border-radius: 14px;
+  padding: 14px 24px;
+  font-weight: 500;
+  min-height: 44px;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.btn-secondary:active {
+  transform: scale(0.98);
+}
+
+/* Typography */
+.font-serif {
+  font-family: Georgia, Cambria, Times New Roman, serif;
+}
+
+.font-sans {
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+}
+
+/* Animation utilities */
+.animate-fade-in {
+  animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Focus states for accessibility */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--noora-wine);
+  outline-offset: 2px;
+}
+
+/* Bottom nav safe area */
+.bottom-nav-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
